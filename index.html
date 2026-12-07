@@ -3,735 +3,88 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Swasthy Crave | Stall Manager</title>
     <style>
-        :root {
-            --green: #173d2b;
-            --green2: #23533a;
-            --gold: #b27a25;
-            --cream: #fbf7e9;
-            --paper: #fffdf6;
-            --muted: #7d8376;
-            --line: #e9e1cc;
-            --red: #a64b3e;
-            --shadow: 0 10px 28px #233a2510
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        body {
-            margin: 0;
-            background: var(--cream);
-            color: #213a2b;
-            font: 15px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif
-        }
-
-        button,
-        input,
-        select {
-            font: inherit
-        }
-
-        button {
-            cursor: pointer
-        }
-
-        .app {
-            min-height: 100vh;
-            display: grid;
-            grid-template-columns: 240px 1fr
-        }
-
-        .sidebar {
-            background: var(--green);
-            color: #f8f4e8;
-            padding: 24px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 24px
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            padding: 2px 8px 20px;
-            border-bottom: 1px solid #ffffff26
-        }
-
-        .brandmark {
-            width: 43px;
-            height: 43px;
-            border: 1px solid #d5a14a;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            color: #e5b75f;
-            font-size: 22px
-        }
-
-        .brand strong {
-            display: block;
-            font: 700 19px Georgia, serif
-        }
-
-        .brand small {
-            color: #d8cba9;
-            letter-spacing: 3px;
-            font-size: 10px
-        }
-
-        .navlabel {
-            font-size: 10px;
-            letter-spacing: 2px;
-            color: #b9c6b5;
-            padding: 0 12px;
-            margin-bottom: 6px
-        }
-
-        .nav {
-            display: grid;
-            gap: 5px
-        }
-
-        .nav button {
-            border: 0;
-            background: transparent;
-            color: #e8ecdf;
-            text-align: left;
-            padding: 11px 12px;
-            border-radius: 10px;
-            display: flex;
-            gap: 12px;
-            align-items: center
-        }
-
-        .nav button span:first-child {
-            width: 21px;
-            text-align: center;
-            font-size: 17px
-        }
-
-        .nav button.active,
-        .nav button:hover {
-            background: #ffffff17;
-            color: #fff
-        }
-
-        .sidebar-note {
-            margin-top: auto;
-            border: 1px solid #ffffff2c;
-            border-radius: 13px;
-            padding: 14px;
-            color: #dce5d5;
-            font-size: 12px
-        }
-
-        .sidebar-note b {
-            display: block;
-            color: #f8f4e8;
-            margin-bottom: 4px
-        }
-
-        main {
-            min-width: 0;
-            padding: 28px clamp(16px, 3vw, 38px) 42px;
-            max-width: 1500px;
-            width: 100%;
-            margin: auto
-        }
-
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            gap: 16px;
-            align-items: center;
-            margin-bottom: 25px
-        }
-
-        .eyebrow {
-            color: var(--gold);
-            text-transform: uppercase;
-            font-size: 11px;
-            letter-spacing: 2px;
-            font-weight: 750
-        }
-
-        .topbar h1 {
-            font: 700 clamp(27px, 3vw, 36px) Georgia, serif;
-            margin: 4px 0
-        }
-
-        .sub {
-            color: var(--muted);
-            margin: 0;
-            font-size: 13px
-        }
-
-        .topactions {
-            display: flex;
-            align-items: center;
-            gap: 10px
-        }
-
-        .datepill {
-            border: 1px solid var(--line);
-            background: var(--paper);
-            border-radius: 10px;
-            padding: 10px 13px;
-            color: #536452;
-            font-size: 12px
-        }
-
-        .primary {
-            background: var(--green);
-            color: white;
-            border: 0;
-            border-radius: 10px;
-            padding: 11px 15px;
-            font-weight: 650;
-            box-shadow: 0 5px 12px #173d2b17
-        }
-
-        .primary:hover {
-            background: var(--green2)
-        }
-
-        .secondary {
-            border: 1px solid var(--line);
-            background: var(--paper);
-            color: var(--green);
-            border-radius: 9px;
-            padding: 9px 12px;
-            font-weight: 600
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 14px;
-            margin-bottom: 20px
-        }
-
-        .stat,
-        .panel,
-        .item {
-            background: var(--paper);
-            border: 1px solid var(--line);
-            border-radius: 15px;
-            box-shadow: var(--shadow)
-        }
-
-        .stat {
-            padding: 18px
-        }
-
-        .stathead {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            color: #697769;
-            font-size: 12px
-        }
-
-        .staticon {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            display: grid;
-            place-items: center;
-            background: #e9efdf;
-            color: var(--green);
-            font-size: 17px
-        }
-
-        .stat strong {
-            display: block;
-            font: 700 27px Georgia, serif;
-            margin: 11px 0 4px;
-            color: var(--green)
-        }
-
-        .trend {
-            font-size: 11px;
-            color: #788574
-        }
-
-        .trend b {
-            color: #47734b
-        }
-
-        .contentgrid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.5fr) minmax(280px, .9fr);
-            gap: 18px
-        }
-
-        .panel {
-            padding: 20px;
-            margin-bottom: 18px;
-            min-width: 0
-        }
-
-        .panelhead {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 17px
-        }
-
-        .panelhead h2 {
-            font: 700 20px Georgia, serif;
-            margin: 0
-        }
-
-        .panelhead p {
-            font-size: 12px;
-            color: var(--muted);
-            margin: 4px 0 0
-        }
-
-        .quickitems {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px
-        }
-
-        .item {
-            padding: 13px;
-            box-shadow: none;
-            display: flex;
-            flex-direction: column;
-            gap: 7px
-        }
-
-        .item .emoji {
-            font-size: 24px
-        }
-
-        .item b {
-            font-size: 13px
-        }
-
-        .item .price {
-            font-size: 12px;
-            color: #697769
-        }
-
-        .item button {
-            margin-top: 3px;
-            width: 100%;
-            background: #f0f2e7;
-            border: 1px solid #dce3d3;
-            border-radius: 8px;
-            padding: 8px;
-            color: var(--green);
-            font-weight: 700
-        }
-
-        .tablewrap {
-            overflow: auto
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            min-width: 390px
-        }
-
-        th {
-            text-align: left;
-            color: #7a8273;
-            font-size: 10px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            font-weight: 700;
-            padding: 10px 8px;
-            border-bottom: 1px solid var(--line)
-        }
-
-        td {
-            padding: 13px 8px;
-            border-bottom: 1px solid #f0eadc;
-            font-size: 12px
-        }
-
-        tr:last-child td {
-            border-bottom: 0
-        }
-
-        .status {
-            display: inline-block;
-            padding: 4px 8px;
-            border-radius: 99px;
-            background: #e6efdf;
-            color: #3d7048;
-            font-size: 10px;
-            font-weight: 700
-        }
-
-        .empty {
-            color: var(--muted);
-            text-align: center;
-            padding: 24px
-        }
-
-        .page {
-            display: none
-        }
-
-        .page.active {
-            display: block
-        }
-
-        .formgrid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 13px
-        }
-
-        .field {
-            display: grid;
-            gap: 6px
-        }
-
-        .field label {
-            font-size: 12px;
-            color: #657163;
-            font-weight: 650
-        }
-
-        .field input,
-        .field select {
-            border: 1px solid var(--line);
-            background: #fffef9;
-            padding: 11px;
-            border-radius: 9px;
-            color: var(--green);
-            min-width: 0
-        }
-
-        .field.full {
-            grid-column: 1/-1
-        }
-
-        .notice {
-            background: #f4edd9;
-            border: 1px solid #e9d9b7;
-            border-radius: 10px;
-            padding: 12px;
-            color: #745522;
-            font-size: 12px;
-            margin-bottom: 16px
-        }
-
-        .sale-layout {
-            display: grid;
-            grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
-            gap: 18px
-        }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px
-        }
-
-        .menu-product {
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            padding: 14px;
-            background: #fffef9
-        }
-
-        .menu-product h3 {
-            font: 700 16px Georgia, serif;
-            margin: 6px 0
-        }
-
-        .menu-product p {
-            font-size: 12px;
-            color: var(--muted);
-            margin: 0 0 10px
-        }
-
-        .menu-product button {
-            width: 100%
-        }
-
-        .cartrow {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 11px 0;
-            border-bottom: 1px solid var(--line);
-            font-size: 13px
-        }
-
-        .cartrow small {
-            display: block;
-            color: var(--muted)
-        }
-
-        .cartrow button {
-            border: 0;
-            background: transparent;
-            color: var(--red);
-            font-size: 12px
-        }
-
-        .totalrow {
-            display: flex;
-            justify-content: space-between;
-            padding: 9px 0;
-            color: #627060;
-            font-size: 13px
-        }
-
-        .totalrow.grand {
-            font-weight: 800;
-            font-size: 18px;
-            color: var(--green);
-            border-top: 1px solid var(--line);
-            margin-top: 4px;
-            padding-top: 14px
-        }
-
-        .reporttiles {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px
-        }
-
-        .reporttiles .stat strong {
-            font-size: 22px
-        }
-
-        .chart-controls {
-            display: flex;
-            align-items: end;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin: 0 0 16px
-        }
-
-        .chart-controls .field {
-            min-width: 210px;
-            flex: 1
-        }
-
-        .chart-wrap {
-            min-height: 250px;
-            display: flex;
-            align-items: stretch;
-            gap: clamp(14px, 5vw, 60px);
-            justify-content: center;
-            padding: 18px 10px 0;
-            border-bottom: 1px solid var(--line)
-        }
-
-        .barcol {
-            flex: 0 1 150px;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-            height: 220px;
-            gap: 8px
-        }
-
-        .bar-value {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--green)
-        }
-
-        .bar {
-            width: min(72px, 70%);
-            background: #d7e2cc;
-            border-radius: 8px 8px 2px 2px;
-            min-height: 3px;
-            transition: height .2s
-        }
-
-        .bar.saturday {
-            background: var(--green)
-        }
-
-        .barcol small {
-            font-size: 12px;
-            color: var(--muted)
-        }
-
-        .chart-summary {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 10px;
-            margin-top: 16px
-        }
-
-        .summarybox {
-            background: #f4f2e6;
-            border-radius: 10px;
-            padding: 12px
-        }
-
-        .summarybox span {
-            display: block;
-            color: var(--muted);
-            font-size: 11px
-        }
-
-        .summarybox strong {
-            display: block;
-            margin-top: 4px;
-            font-size: 18px;
-            color: var(--green)
-        }
-
-        .warning {
-            color: var(--red);
-            font-size: 12px;
-            margin-top: 10px
-        }
-
-        .week-label {
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 8px
-        }
-
-        @media(max-width:1000px) {
-            .app {
-                grid-template-columns: 76px 1fr
-            }
-
-            .sidebar {
-                padding: 18px 10px
-            }
-
-            .brand {
-                justify-content: center;
-                padding: 0 0 18px
-            }
-
-            .brandtext,
-            .navlabel,
-            .nav button .navtext,
-            .sidebar-note {
-                display: none
-            }
-
-            .nav button {
-                justify-content: center;
-                padding: 12px 8px
-            }
-
-            .nav button span:first-child {
-                font-size: 20px
-            }
-
-            .stats {
-                grid-template-columns: repeat(2, minmax(0, 1fr))
-            }
-
-            .contentgrid,
-            .sale-layout {
-                grid-template-columns: 1fr
-            }
-        }
-
-        @media(max-width:600px) {
-            .app {
-                display: block
-            }
-
-            .sidebar {
-                position: sticky;
-                top: 0;
-                z-index: 4;
-                padding: 8px 10px;
-                display: block
-            }
-
-            .brand {
-                display: none
-            }
-
-            .nav {
-                display: flex;
-                justify-content: space-around;
-                gap: 3px
-            }
-
-            .nav button {
-                padding: 9px 10px;
-                flex: 1
-            }
-
-            .nav button .navtext {
-                display: none
-            }
-
-            main {
-                padding: 20px 12px 30px
-            }
-
-            .topbar {
-                align-items: flex-start
-            }
-
-            .topactions {
-                flex-direction: column;
-                align-items: stretch
-            }
-
-            .datepill {
-                display: none
-            }
-
-            .stats {
-                gap: 9px
-            }
-
-            .stat {
-                padding: 13px
-            }
-
-            .stat strong {
-                font-size: 23px
-            }
-
-            .stathead {
-                font-size: 11px
-            }
-
-            .panel {
-                padding: 14px
-            }
-
-            .quickitems,
-            .menu-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr))
-            }
-
-            .reporttiles,
-            .chart-summary {
-                grid-template-columns: 1fr
-            }
-
-            .formgrid {
-                grid-template-columns: 1fr
-            }
-
-            .field.full {
-                grid-column: auto
-            }
-        }
+        :root{--green:#173d2b;--green2:#23533a;--gold:#b27a25;--cream:#fbf7e9;--paper:#fffdf6;--muted:#7d8376;--line:#e9e1cc;--red:#a64b3e;--shadow:0 10px 28px #233a2510}
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--cream);color:#213a2b;font:15px/1.45 Inter,system-ui,sans-serif}
+        button,input,select,textarea{font:inherit}
+        button{cursor:pointer}
+        .app{min-height:100vh;display:grid;grid-template-columns:230px 1fr}
+        .sidebar{background:var(--green);color:#f8f4e8;padding:24px 16px;display:flex;flex-direction:column;gap:24px}
+        .brand{display:flex;gap:11px;align-items:center;padding:2px 8px 20px;border-bottom:1px solid #ffffff26}
+        .brandmark{width:43px;height:43px;border:1px solid #d5a14a;border-radius:50%;display:grid;place-items:center;color:#e5b75f;font-size:22px}
+        .brand strong{display:block;font:700 19px Georgia}
+        .brand small{color:#d8cba9;letter-spacing:3px;font-size:10px}
+        .navlabel{font-size:10px;letter-spacing:2px;color:#b9c6b5;padding:0 12px;margin-bottom:6px}
+        .nav{display:grid;gap:5px}
+        .nav button{border:0;background:transparent;color:#e8ecdf;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:12px;align-items:center}
+        .nav button.active,.nav button:hover{background:#ffffff17;color:white}
+        .nav button span:first-child{width:21px;text-align:center;font-size:17px}
+        .side-note{margin-top:auto;border:1px solid #ffffff2c;border-radius:13px;padding:14px;color:#dce5d5;font-size:12px}
+        main{min-width:0;padding:28px clamp(16px,3vw,38px) 42px;max-width:1600px;width:100%;margin:auto}
+        .topbar{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:25px}
+        .eyebrow{color:var(--gold);text-transform:uppercase;font-size:11px;letter-spacing:2px;font-weight:750}
+        .topbar h1{font:700 clamp(27px,3vw,36px) Georgia;margin:4px 0}
+        .sub{color:var(--muted);margin:0;font-size:13px}
+        .datepill,.secondary{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:9px 12px;color:var(--green)}
+        .primary{background:var(--green);color:white;border:0;border-radius:10px;padding:11px 15px;font-weight:650}
+        .primary:hover{background:var(--green2)}
+        .danger{color:var(--red) !important}
+        .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+        .stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+        .stat,.panel,.item{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+        .stat{padding:17px}
+        .stat strong{display:block;font:700 25px Georgia;margin:10px 0 3px;color:var(--green)}
+        .stathead{color:#697769;font-size:12px}
+        .trend{font-size:11px;color:#788574}
+        .contentgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+        .panel{padding:19px;margin-bottom:17px;min-width:0}
+        .panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+        .panelhead h2{font:700 20px Georgia;margin:0}
+        .panelhead p{font-size:12px;color:var(--muted);margin:4px 0 0}
+        .page{display:none}
+        .page.active{display:block}
+        .field{display:grid;gap:5px;min-width:0}
+        .field label{font-size:12px;color:#657163;font-weight:650}
+        .field small{font-size:11px;color:var(--muted)}
+        .field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid var(--line);background:#fffef9;padding:10px;border-radius:9px;color:var(--green)}
+        .field textarea{min-height:70px;resize:vertical}
+        .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+        .full{grid-column:1/-1}
+        .tablewrap{overflow:auto}
+        table{border-collapse:collapse;width:100%;min-width:560px}
+        th{text-align:left;color:#7a8273;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid var(--line)}
+        td{padding:11px 8px;border-bottom:1px solid #f0eadc;font-size:12px}
+        tr:last-child td{border-bottom:0}
+        .empty{color:var(--muted);text-align:center;padding:22px}
+        .badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#e6efdf;color:#3d7048;font-size:10px;font-weight:700}
+        .badge.warn{background:#f6e3df;color:var(--red)}
+        .notice{background:#f4edd9;border:1px solid #e9d9b7;border-radius:10px;padding:11px;color:#745522;font-size:12px;margin-bottom:14px}
+        .menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+        .menu-product{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fffef9}
+        .menu-product h3{font:700 16px Georgia;margin:5px 0}
+        .menu-product p{font-size:12px;color:var(--muted);margin:0 0 10px}
+        .menu-product button{width:100%}
+        .cartrow{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+        .cartrow small{display:block;color:var(--muted)}
+        .pillrow{display:flex;gap:8px;flex-wrap:wrap}
+        .pillrow button{padding:7px 10px}
+        .tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+        .tabs button.active{background:var(--green);color:white}
+        .muted{color:var(--muted)}
+        .right{text-align:right}
+        .metric{font:700 21px Georgia;color:var(--green)}
+        .two{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+        .hidden{display:none !important}
+        .check{display:flex;gap:8px;align-items:center;font-size:13px}
+        .check input{width:auto}
+        details.adv{border:1px dashed var(--line);border-radius:10px;padding:10px}
+        details.adv summary{cursor:pointer;color:var(--muted);font-size:12px}
+        details.adv .field{margin-top:10px}
+        @media(max-width:1050px){.app{grid-template-columns:76px 1fr}.sidebar{padding:18px 9px}.brand{justify-content:center;padding:0 0 18px}.brandtext,.navlabel,.navtext,.side-note{display:none}.nav button{justify-content:center;padding:12px 8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats.three{grid-template-columns:1fr}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:650px){.app{display:block}.sidebar{position:sticky;top:0;z-index:5;padding:7px 5px;display:block}.brand{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{flex:1;justify-content:center;padding:10px 5px}.nav button span:first-child{font-size:18px}main{padding:18px 11px}.topbar{align-items:flex-start}.topbar h1{font-size:26px}.datepill{display:none}.contentgrid,.two{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.panel{padding:13px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     </style>
 </head>
 
@@ -744,319 +97,473 @@
             </div>
             <div>
                 <div class="navlabel">WORKSPACE</div>
-                <nav class="nav" id="nav"><button class="active" data-page="dashboard"><span>⌂</span><span
-                            class="navtext">Dashboard</span></button><button data-page="sale"><span>＋</span><span
-                            class="navtext">New sale</span></button><button data-page="history"><span>▤</span><span
-                            class="navtext">Sales history</span></button><button data-page="menu"><span>♧</span><span
-                            class="navtext">Menu & prices</span></button><button
-                        data-page="expenses"><span>₹</span><span class="navtext">Expenses</span></button><button
-                        data-page="reports"><span>▥</span><span class="navtext">Reports</span></button></nav>
+                <nav class="nav" id="nav">
+                    <button class="active" data-page="dashboard"><span>⌂</span><span class="navtext">Dashboard</span></button>
+                    <button data-page="sale"><span>＋</span><span class="navtext">New sale</span></button>
+                    <button data-page="history"><span>▤</span><span class="navtext">Sales history</span></button>
+                    <button data-page="menu"><span>♧</span><span class="navtext">Menu & recipes</span></button>
+                    <button data-page="ingredients"><span>🌾</span><span class="navtext">Ingredients</span></button>
+                    <button data-page="money"><span>₹</span><span class="navtext">Money out</span></button>
+                    <button data-page="reports"><span>▥</span><span class="navtext">Reports</span></button>
+                </nav>
             </div>
-            <div class="sidebar-note"><b>Good food. Real ingredients.</b>Small steps, healthier choices.<br><br><span
-                    style="color:#e1b65e">●</span> Live mode · Google Sheets backend</div>
+            <div class="side-note">Good food. Real ingredients.<br><br>Live Google Sheets data</div>
         </aside>
         <main>
             <header class="topbar">
                 <div>
                     <div class="eyebrow">Your stall at a glance</div>
                     <h1 id="pageTitle">Good afternoon 👋</h1>
-                    <p class="sub" id="pageSubtitle">Here’s your recorded stall activity.</p>
+                    <p class="sub" id="pageSubtitle">Your business overview.</p>
                 </div>
-                <div class="topactions">
-                    <div class="datepill" id="todayDate">TODAY</div><button class="primary" onclick="showPage('sale')">＋
-                        New sale</button>
-                </div>
+                <div class="datepill" id="today"></div>
             </header>
+
+            <!-- DASHBOARD -->
             <section class="page active" id="dashboard">
-                <div class="stats">
+                <div class="tabs" id="periodTabs">
+                    <button class="secondary active" data-period="weekend">This weekend</button>
+                    <button class="secondary" data-period="month">This month</button>
+                    <button class="secondary" data-period="all">All time</button>
+                    <span class="muted" id="periodLabel" style="align-self:center;font-size:12px"></span>
+                </div>
+                <div class="stats three">
                     <div class="stat">
-                        <div class="stathead">Recorded sales <span class="staticon">₹</span></div><strong
-                            id="statSales">₹0</strong>
-                        <div class="trend">Total money collected</div>
+                        <div class="stathead">Profit on food sold</div><strong id="dFood">₹0</strong>
+                        <div class="trend">Sales minus the ingredients used</div>
                     </div>
                     <div class="stat">
-                        <div class="stathead">Recorded orders <span class="staticon">▤</span></div><strong
-                            id="statOrders">0</strong>
-                        <div class="trend">Completed orders</div>
+                        <div class="stathead">Final profit</div><strong id="dFinal">₹0</strong>
+                        <div class="trend">After wasted food and other expenses</div>
                     </div>
                     <div class="stat">
-                        <div class="stathead">Recorded expenses <span class="staticon">↘</span></div><strong
-                            id="statExpenses">₹0</strong>
-                        <div class="trend">Expenses saved in Google Sheets</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stathead">Estimated balance <span class="staticon">◈</span></div><strong
-                            id="statBalance">₹0</strong>
-                        <div class="trend">Sales minus recorded expenses</div>
+                        <div class="stathead">Ingredient fund</div><strong id="dFund">₹0</strong>
+                        <div class="trend" id="dFundNote">Ingredient cost collected minus money spent on ingredients</div>
                     </div>
                 </div>
                 <div class="contentgrid">
-                    <div>
-                        <section class="panel">
-                            <div class="panelhead">
-                                <div>
-                                    <h2>Weekend sales overview</h2>
-                                    <p>Select a week to compare Saturday and Sunday earnings</p>
-                                </div><span class="status">Live data</span>
-                            </div>
-                            <div class="chart-controls">
-                                <div class="field"><label for="weekSelect">Select week (Monday–Sunday)</label><select
-                                        id="weekSelect">
-                                        <option value="">Loading weeks…</option>
-                                    </select></div><button class="secondary" onclick="refreshWeekChart()">Refresh
-                                    chart</button>
-                            </div>
-                            <div id="salesOverview" class="empty">Loading sales data…</div>
-                            <div id="dateWarning" class="warning" hidden></div>
-                        </section>
-                        <section class="panel">
-                            <div class="panelhead">
-                                <div>
-                                    <h2>Recent sales</h2>
-                                    <p>Your latest transactions</p>
-                                </div><button class="secondary" onclick="showPage('history')">View all →</button>
-                            </div>
-                            <div class="tablewrap">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>Order</th>
-                                            <th>Time</th>
-                                            <th>Payment</th>
-                                            <th>Total</th>
-                                            <th>Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="recentRows">
-                                        <tr>
-                                            <td colspan="5" class="empty">No sales recorded yet.</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </section>
-                    </div>
-                    <div>
-                        <section class="panel">
-                            <div class="panelhead">
-                                <div>
-                                    <h2>Quick sale</h2>
-                                    <p>Tap an item to start an order</p>
-                                </div>
-                            </div>
-                            <div class="quickitems" id="quickItems">
-                                <div class="empty">Loading products…</div>
-                            </div><button class="primary" style="width:100%;margin-top:13px"
-                                onclick="showPage('sale')">Open billing screen →</button>
-                        </section>
-                        <section class="panel">
-                            <div class="panelhead">
-                                <div>
-                                    <h2>Stall checklist</h2>
-                                    <p>Small things to keep on track</p>
-                                </div>
-                            </div><label
-                                style="display:flex;gap:9px;align-items:center;padding:8px 0;font-size:13px"><input
-                                    type="checkbox"> Record today's purchases</label><label
-                                style="display:flex;gap:9px;align-items:center;padding:8px 0;font-size:13px"><input
-                                    type="checkbox"> Check ingredients and packaging</label><label
-                                style="display:flex;gap:9px;align-items:center;padding:8px 0;font-size:13px"><input
-                                    type="checkbox"> Close the day and review totals</label>
-                        </section>
-                    </div>
-                </div>
-            </section>
-            <section class="page" id="sale">
-                <div class="sale-layout">
                     <section class="panel">
                         <div class="panelhead">
                             <div>
-                                <h2>Choose items</h2>
-                                <p>Add products to the current order</p>
+                                <h2>Summary</h2>
+                                <p id="summarySub">For the selected period</p>
+                            </div><span class="badge">Live</span>
+                        </div>
+                        <div class="cartrow"><span>Total sales</span><b id="dRevenue">₹0</b></div>
+                        <div class="cartrow"><span>Orders</span><b id="dOrders">0</b></div>
+                        <div class="cartrow"><span>Spent on ingredients</span><b id="dPurchases">₹0</b></div>
+                        <div class="cartrow"><span>Wasted food</span><b id="dWaste">₹0</b></div>
+                        <div class="cartrow"><span>Other expenses</span><b id="dExpenses">₹0</b></div>
+                        <p class="notice" style="margin-top:12px">Ingredient fund = ingredient cost of the food you sold − money you spent buying ingredients. If it is negative, you bought more stock than you used (that is normal when starting).</p>
+                    </section>
+                    <section class="panel">
+                        <div class="panelhead">
+                            <div>
+                                <h2>Shopping list</h2>
+                                <p>Ingredients at or below minimum stock</p>
                             </div>
                         </div>
+                        <div id="shoppingList"></div>
+                        <div class="pillrow" style="margin-top:14px">
+                            <button class="primary" onclick="showPage('sale')">＋ New sale</button>
+                            <button class="secondary" onclick="showPage('money','buy')">Bought ingredients</button>
+                            <button class="secondary" onclick="showPage('money','waste')">Wasted food</button>
+                        </div>
+                    </section>
+                </div>
+                <section class="panel">
+                    <div class="panelhead">
+                        <div>
+                            <h2>Recent sales</h2>
+                            <p>Latest transactions</p>
+                        </div><button class="secondary" onclick="showPage('history')">View all</button>
+                    </div>
+                    <div class="tablewrap">
+                        <table>
+                            <thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th></tr></thead>
+                            <tbody id="recentRows"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+            <!-- NEW SALE -->
+            <section class="page" id="sale">
+                <div class="two">
+                    <section class="panel">
+                        <div class="panelhead"><div><h2>Choose dishes</h2><p>Tap a dish to add it to the order</p></div></div>
                         <div class="menu-grid" id="saleMenu"></div>
                     </section>
                     <section class="panel">
                         <div class="panelhead">
-                            <div>
-                                <h2>Current order</h2>
-                                <p>Review before saving the sale</p>
-                            </div><button class="secondary" onclick="clearCart()">Clear</button>
+                            <div><h2>Current order</h2><p>Review before saving</p></div>
+                            <button class="secondary" onclick="cart=[];renderCart()">Clear</button>
                         </div>
-                        <div id="cart">
-                            <div class="empty">No items yet. Choose a product to begin.</div>
+                        <div id="cart" class="empty">No items selected.</div>
+                        <div class="formgrid" style="margin-top:12px">
+                            <div class="field"><label>Sale date</label><input id="saleDate" type="date"></div>
+                            <div class="field"><label>Payment</label><select id="payment"><option>UPI</option><option>Cash</option><option>Card</option><option>Other</option></select></div>
                         </div>
-                        <div style="margin-top:15px" class="field"><label for="saleDate">Sale date</label><input
-                                id="saleDate" type="date" required><small class="sub">Choose the day the sale actually
-                                happened.</small></div>
-                        <div style="margin-top:15px" class="field"><label for="payment">Payment method</label><select
-                                id="payment">
-                                <option>UPI</option>
-                                <option>Cash</option>
-                                <option>Card</option>
-                                <option>Other</option>
-                            </select></div>
-                        <div class="totalrow grand"><span>Total</span><span id="cartTotal">₹0</span></div><button
-                            class="primary" style="width:100%;margin-top:10px" onclick="completeSale()">Save sale
-                            (live)</button>
+                        <div class="cartrow"><b>Total</b><b class="metric" id="cartTotal">₹0</b></div>
+                        <button class="primary" style="width:100%" onclick="completeSale()">Save sale</button>
                     </section>
                 </div>
             </section>
+
+            <!-- SALES HISTORY -->
             <section class="page" id="history">
                 <section class="panel">
                     <div class="panelhead">
-                        <div>
-                            <h2>Sales history</h2>
-                            <p>Sales saved to Google Sheets appear here</p>
-                        </div><button class="secondary" onclick="exportSales()">Export CSV</button>
+                        <div><h2>Sales history</h2><p>Current and imported historic sales</p></div>
+                        <div class="pillrow"><button class="secondary" onclick="exportSales()">Export CSV</button><label class="secondary" style="cursor:pointer">Import backup CSV<input id="salesFile" type="file" accept=".csv,text/csv" class="hidden" onchange="importSalesFile(event)"></label></div>
                     </div>
+                    <div class="notice">Import your previously downloaded CSV once. Existing order IDs are skipped to avoid duplicates.</div>
                     <div class="tablewrap">
                         <table>
-                            <thead>
-                                <tr>
-                                    <th>Order</th>
-                                    <th>Date / time</th>
-                                    <th>Items</th>
-                                    <th>Payment</th>
-                                    <th>Total</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
+                            <thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Payment</th><th>Total</th><th>Cost status</th></tr></thead>
                             <tbody id="historyRows"></tbody>
                         </table>
                     </div>
                 </section>
             </section>
+
+            <!-- MENU & RECIPES -->
             <section class="page" id="menu">
+                <div class="two">
+                    <section class="panel">
+                        <div class="panelhead"><div><h2>Add / edit dish</h2><p>Menu item and selling price</p></div></div>
+                        <form id="menuForm" class="formgrid"><input type="hidden" id="menuId">
+                            <div class="field"><label>Dish name</label><input id="dishName" required placeholder="Chocolate Oats Bowl"></div>
+                            <div class="field"><label>Size / variant</label><input id="dishSize" placeholder="Regular" value="Regular"></div>
+                            <div class="field"><label>Selling price (₹)</label><input id="dishPrice" type="number" min="0" step=".01" required></div>
+                            <div class="field"><label>Emoji</label><input id="dishEmoji" value="🍲"></div>
+                            <div class="full pillrow"><button class="primary">Save dish</button><button type="button" class="secondary" onclick="resetMenuForm()">Clear</button></div>
+                        </form>
+                    </section>
+                    <section class="panel">
+                        <div class="panelhead"><div><h2>Menu items</h2><p>Edit or remove a dish</p></div></div>
+                        <div id="menuList"></div>
+                    </section>
+                </div>
                 <section class="panel">
-                    <div class="panelhead">
-                        <div>
-                            <h2>Menu & prices</h2>
-                            <p>Products listed in your Google Sheets Menu tab</p>
-                        </div>
-                    </div>
-                    <div class="notice">Edit prices below and tap Save price to update Google Sheets.</div>
+                    <div class="panelhead"><div><h2>Recipe builder</h2><p>Add everything used in one serving, including packaging (bowl, spoon, plate)</p></div></div>
+                    <form id="recipeForm" class="formgrid">
+                        <div class="field"><label>Dish</label><select id="recipeProduct" required></select></div>
+                        <div class="field"><label>Ingredient</label><select id="recipeIngredient"></select></div>
+                        <div class="field"><label>Quantity per serving</label><input id="recipeQty" type="number" min=".0001" step=".0001" required></div>
+                        <div class="field"><label>&nbsp;</label><button class="secondary" type="button" onclick="addRecipeLine()">Add ingredient to draft</button></div>
+                        <div class="full" id="recipeDraft"></div>
+                        <div class="full"><button class="primary">Save recipe</button></div>
+                    </form>
+                    <div id="recipeList" style="margin-top:14px"></div>
+                </section>
+            </section>
+
+            <!-- INGREDIENTS -->
+            <section class="page" id="ingredients">
+                <div class="two">
+                    <section class="panel">
+                        <div class="panelhead"><div><h2>Add / edit ingredient</h2><p>Set it up once. Buy it later in Money out.</p></div></div>
+                        <form id="ingredientForm" class="formgrid"><input type="hidden" id="ingredientId">
+                            <div class="field"><label>Ingredient name</label><input id="ingredientName" required placeholder="Rolled oats"></div>
+                            <div class="field"><label>Unit</label>
+                                <select id="ingredientUnit"><option>g</option><option>kg</option><option>ml</option><option>l</option><option>piece</option><option>pack</option></select>
+                                <small>Recipes use this unit. Choose g for grams.</small></div>
+                            <div class="field"><label>Minimum stock</label><input id="ingredientMin" type="number" min="0" step=".001" value="0"><small>When stock falls to this level, it appears on your shopping list.</small></div>
+                            <div class="field"><label>Normal pack size (optional)</label><input id="ingredientPackSize" type="number" min="0" step=".0001"><small>Example: a 1 kg pack of oats → 1000 if the unit is g</small></div>
+                            <div class="field"><label>Normal pack price (₹) (optional)</label><input id="ingredientPackPrice" type="number" min="0" step=".01"><small>The app works out the price per unit. Leave both blank if unsure. It is only used to show your savings.</small></div>
+                            <div class="full pillrow"><button class="primary">Save ingredient</button><button class="secondary" type="button" onclick="resetIngredientForm()">Clear</button></div>
+                        </form>
+                    </section>
+                    <section class="panel">
+                        <div class="panelhead"><div><h2>Need to restock?</h2><p>Items at or below minimum stock</p></div></div>
+                        <div id="shoppingList2"></div>
+                        <div class="pillrow" style="margin-top:14px"><button class="secondary" onclick="showPage('money','buy')">Record a purchase</button></div>
+                    </section>
+                </div>
+                <section class="panel">
+                    <div class="panelhead"><div><h2>Ingredient stock</h2><p>"Fix stock" lets you enter what you actually counted</p></div></div>
                     <div class="tablewrap">
                         <table>
-                            <thead>
-                                <tr>
-                                    <th>Product</th>
-                                    <th>Size</th>
-                                    <th>Price</th>
-                                    <th>Availability</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="menuRows"></tbody>
+                            <thead><tr><th>Ingredient</th><th>Stock</th><th>Avg cost / unit</th><th>Normal price / unit</th><th>Min stock</th><th>Action</th></tr></thead>
+                            <tbody id="ingredientRows"></tbody>
                         </table>
                     </div>
                 </section>
             </section>
-            <section class="page" id="expenses">
-                <div class="contentgrid">
+
+            <!-- MONEY OUT -->
+            <section class="page" id="money">
+                <div class="tabs" id="moneyTabs">
+                    <button class="secondary active" data-tab="buy">Bought ingredients</button>
+                    <button class="secondary" data-tab="expense">Other expense</button>
+                    <button class="secondary" data-tab="waste">Wasted food</button>
+                </div>
+
+                <!-- Bought ingredients -->
+                <div class="moneytab" id="mo-buy">
+                    <div class="two">
+                        <section class="panel">
+                            <div class="panelhead"><div><h2>Bought ingredients</h2><p>Enter what is written on the pack and what you paid</p></div></div>
+                            <form id="purchaseForm" class="formgrid">
+                                <div class="field"><label>Ingredient</label><select id="purchaseIngredient" required></select></div>
+                                <div class="field"><label>Purchase date</label><input id="purchaseDate" type="date" required></div>
+                                <div class="field"><label id="packLabel">Pack size</label><input id="purchasePack" type="number" min=".0001" step=".0001" required><small>Example: a 500 g pack → 500</small></div>
+                                <div class="field"><label>Number of packs</label><input id="purchasePacks" type="number" min="1" step="1" value="1" required></div>
+                                <div class="field"><label>Total price paid (₹)</label><input id="purchaseTotal" type="number" min="0" step=".01" required><small>For all the packs together</small></div>
+                                <div class="field"><label>Note (optional)</label><input id="purchaseNote" placeholder="Shop name / discount"></div>
+                                <div class="full"><details class="adv"><summary>Advanced (optional)</summary>
+                                    <div class="field"><label>Normal market price per unit (₹)</label><input id="purchaseReference" type="number" min="0" step=".0001"><small>Leave as it is. Used only to show your savings.</small></div></details></div>
+                                <div class="full">
+                                    <div class="notice" id="purchasePreview">Enter pack size and price to see the rate per unit.</div>
+                                    <button class="primary">Save purchase & update stock</button>
+                                </div>
+                            </form>
+                        </section>
+                        <section class="panel">
+                            <div class="panelhead"><div><h2>How this works</h2></div></div>
+                            <p class="muted" style="margin:0">Buying stock is not a loss. It turns cash into ingredients that you use up over many sales. The cost is counted in your profit only when a sold dish uses the ingredient.</p>
+                        </section>
+                    </div>
                     <section class="panel">
-                        <div class="panelhead">
-                            <div>
-                                <h2>Add an expense</h2>
-                                <p>Record what you spend on the stall</p>
-                            </div>
+                        <div class="panelhead"><div><h2>Recent purchases</h2><p>Savings = (normal price − price paid) × quantity</p></div></div>
+                        <div class="tablewrap">
+                            <table>
+                                <thead><tr><th>Date</th><th>Ingredient</th><th>Qty</th><th>Normal / unit</th><th>Paid / unit</th><th>Spend</th><th>Savings</th></tr></thead>
+                                <tbody id="purchaseRows"></tbody>
+                            </table>
                         </div>
-                        <form id="expenseForm" class="formgrid">
-                            <div class="field"><label for="expenseAmount">Amount (₹)</label><input id="expenseAmount"
-                                    type="number" min="1" required placeholder="e.g. 250"></div>
-                            <div class="field"><label for="expenseCategory">Category</label><select
-                                    id="expenseCategory">
-                                    <option>Ingredients</option>
-                                    <option>Packaging</option>
-                                    <option>Transport</option>
-                                    <option>Equipment</option>
-                                    <option>Other</option>
-                                </select></div>
-                            <div class="field"><label for="expenseEmoji">Emoji</label><input id="expenseEmoji"
-                                    type="text" maxlength="12" placeholder="e.g. 🌾"></div>
-                            <div class="field"><label for="expenseNote">Note / Ingredient</label><input id="expenseNote"
-                                    placeholder="e.g. Oats, bananas and milk"></div>
-                            <div class="field full"><button class="primary" type="submit">＋ Save expense (live)</button>
-                            </div>
-                        </form>
                     </section>
-                    <section class="panel">
-                        <div class="panelhead">
-                            <div>
-                                <h2>Recorded expenses</h2>
-                                <p id="expenseCount">0 entries</p>
+                </div>
+
+                <!-- Other expense -->
+                <div class="moneytab hidden" id="mo-expense">
+                    <div class="two">
+                        <section class="panel">
+                            <div class="panelhead"><div><h2>Other expense</h2><p>Anything you paid for that is not an ingredient</p></div></div>
+                            <div class="pillrow" style="margin-bottom:12px">
+                                <button type="button" class="secondary" onclick="quickExpense('Gas')">Gas</button>
+                                <button type="button" class="secondary" onclick="quickExpense('Ice')">Ice</button>
+                                <button type="button" class="secondary" onclick="quickExpense('Transport')">Transport</button>
+                                <button type="button" class="secondary" onclick="quickExpense('Plates')">Plates</button>
+                                <button type="button" class="secondary" onclick="quickExpense('Other')">Other</button>
                             </div>
+                            <form id="expenseForm" class="formgrid"><input type="hidden" id="expenseId">
+                                <div class="field"><label>Date</label><input id="expenseDate" type="date" required></div>
+                                <div class="field"><label>Amount (₹)</label><input id="expenseAmount" type="number" min=".01" step=".01" required></div>
+                                <div class="field"><label>Category</label><select id="expenseCategory"><option>Gas</option><option>Ice</option><option>Transport</option><option>Plates</option><option>Equipment</option><option>Utilities</option><option>Rent</option><option>Other</option></select></div>
+                                <div class="field"><label>Note (optional)</label><input id="expenseNote" placeholder="What did you pay for?"></div>
+                                <div class="full">
+                                    <div class="notice">Packaging used in every dish (bowl, spoon) should go in the recipe as an ingredient, not here. Otherwise it is counted twice.</div>
+                                    <div class="pillrow"><button class="primary" id="expenseSave">Save expense</button><button type="button" class="secondary" onclick="resetExpenseForm()">Clear</button></div>
+                                </div>
+                            </form>
+                        </section>
+                        <section class="panel">
+                            <div class="panelhead"><div><h2>Expense total</h2><p>All recorded expenses</p></div></div>
+                            <div class="metric" id="expenseTotal">₹0</div>
+                            <div class="muted" id="expenseCount">0 records</div>
+                        </section>
+                    </div>
+                    <section class="panel">
+                        <div class="panelhead"><div><h2>Expense log</h2><p>Edit or delete a wrong entry</p></div></div>
+                        <div class="tablewrap">
+                            <table>
+                                <thead><tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th><th></th></tr></thead>
+                                <tbody id="expenseRows"></tbody>
+                            </table>
                         </div>
-                        <div id="expenseList" class="empty">No expenses added yet.</div>
+                    </section>
+                </div>
+
+                <!-- Wasted food -->
+                <div class="moneytab hidden" id="mo-waste">
+                    <div class="two">
+                        <section class="panel">
+                            <div class="panelhead"><div><h2>Wasted food</h2><p>Prepared food that was unsold, spoiled or thrown away</p></div></div>
+                            <form id="wasteForm" class="formgrid">
+                                <div class="field"><label>Dish</label><select id="wasteDish" required></select></div>
+                                <div class="field"><label>Date</label><input id="wasteDate" type="date" required></div>
+                                <div class="field"><label>Quantity wasted</label><input id="wasteQty" type="number" min="1" step="1" value="1" required></div>
+                                <div class="field"><label>Cost of wasted food (₹)</label><input id="wasteAmount" type="number" min="0" step=".01" required><small>Filled automatically from the recipe cost. You can change it.</small></div>
+                                <div class="field"><label>Reason</label><select id="wasteReason"><option>Unsold</option><option>Spoiled</option><option>Damaged</option><option>Overproduction</option><option>Other</option></select></div>
+                                <div class="field"><label>Note (optional)</label><input id="wasteNote"></div>
+                                <div class="full">
+                                    <label class="check"><input type="checkbox" id="wasteDeduct" checked> Also remove these ingredients from stock</label>
+                                    <small class="muted">Tick this if the food was made from stock that is still counted as available.</small>
+                                </div>
+                                <div class="full"><button class="primary">Save wasted food</button></div>
+                            </form>
+                        </section>
+                        <section class="panel">
+                            <div class="panelhead"><div><h2>Wasted food total</h2><p>All recorded waste</p></div></div>
+                            <div class="metric" id="wasteTotal">₹0</div>
+                            <div class="muted" id="wasteCount">0 records</div>
+                        </section>
+                    </div>
+                    <section class="panel">
+                        <div class="panelhead"><div><h2>Wasted food log</h2><p>Daily records</p></div></div>
+                        <div class="tablewrap">
+                            <table>
+                                <thead><tr><th>Date</th><th>Dish</th><th>Qty</th><th>Reason</th><th>Cost</th><th>Note</th><th></th></tr></thead>
+                                <tbody id="wasteRows"></tbody>
+                            </table>
+                        </div>
                     </section>
                 </div>
             </section>
+
+            <!-- REPORTS -->
             <section class="page" id="reports">
                 <section class="panel">
-                    <div class="panelhead">
-                        <div>
-                            <h2>Business snapshot</h2>
-                            <p>Based on records from your Google Sheet</p>
-                        </div><button class="secondary" onclick="window.print()">Print report</button>
+                    <div class="panelhead"><div><h2>Profit & performance reports</h2><p>Choose a month or year</p></div></div>
+                    <div class="formgrid">
+                        <div class="field"><label>Report period</label><select id="reportMode"><option value="month">Monthly</option><option value="year">Yearly</option></select></div>
+                        <div class="field"><label>Month / year</label><input id="reportPeriod" type="month"></div>
                     </div>
-                    <div class="reporttiles">
-                        <div class="stat">
-                            <div class="stathead">Recorded revenue</div><strong id="reportRevenue">₹0</strong>
-                            <div class="trend">Sales recorded in Google Sheets</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stathead">Recorded expenses</div><strong id="reportExpenses">₹0</strong>
-                            <div class="trend">Expenses recorded in Google Sheets</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stathead">Balance before stock cost</div><strong id="reportProfit">₹0</strong>
-                            <div class="trend">Sales minus recorded expenses</div>
-                        </div>
+                    <div class="stats" style="margin-top:16px">
+                        <div class="stat"><div class="stathead">Sales revenue</div><strong id="rRevenue">₹0</strong></div>
+                        <div class="stat"><div class="stathead">Profit on food sold</div><strong id="rRecipe">₹0</strong></div>
+                        <div class="stat"><div class="stathead">Ingredient savings</div><strong id="rSavings">₹0</strong></div>
+                        <div class="stat"><div class="stathead">Final profit</div><strong id="rActual">₹0</strong></div>
+                        <div class="stat"><div class="stathead">Wasted food</div><strong id="rBurn">₹0</strong></div>
+                        <div class="stat"><div class="stathead">Other expenses</div><strong id="rExpenses">₹0</strong></div>
+                        <div class="stat"><div class="stathead">Spent on ingredients</div><strong id="rPurchases">₹0</strong></div>
+                        <div class="stat"><div class="stathead">Orders</div><strong id="rOrders">0</strong></div>
                     </div>
-                    <div class="notice" style="margin-top:18px">This is recorded sales minus recorded expenses.
-                        Ingredient costs and wastage are not included unless you record them as expenses.</div>
+                    <div class="notice">Profit on food sold = sales − ingredient cost of what was sold. Final profit = profit on food sold − wasted food − other expenses. Ingredient savings are shown for information and are not added again. Money spent on ingredients is stock buying, so it is not subtracted a second time. Imported old sales without costs are left out of profit.</div>
+                </section>
+                <section class="panel">
+                    <div class="panelhead"><div><h2>Dish-wise performance</h2><p>For the selected report period</p></div></div>
+                    <div class="tablewrap">
+                        <table>
+                            <thead><tr><th>Dish</th><th>Qty sold</th><th>Revenue</th><th>Ingredient cost</th><th>Profit</th></tr></thead>
+                            <tbody id="recipeReportRows"></tbody>
+                        </table>
+                    </div>
                 </section>
             </section>
-            <footer style="color:#92917e;font-size:11px;text-align:center;padding:12px">SWASTHY CRAVE · GOOD FOOD · REAL
-                INGREDIENTS · BETTER YOU</footer>
+            <footer class="muted" style="font-size:11px;text-align:center;padding:10px">SWASTHY CRAVE · GOOD FOOD · REAL INGREDIENTS</footer>
         </main>
     </div>
     <script>
-        const API_BASE = 'https://script.google.com/macros/s/AKfycbwc6c6UDR7q7vc1fGnG25JFCeeKjmhlC3MOXC81IWRiAv19NZmdeynEwqE2XbS7o_9rfg/exec';
-        let menu = [], cart = [], sales = [], expenses = [], orderNo = 0;
-        const money = n => '₹' + Number(n || 0).toLocaleString('en-IN', {maximumFractionDigits: 2});
-        async function api(action, params = {}) {const qs = new URLSearchParams({action, ...params}).toString(); const res = await fetch(`${API_BASE}?${qs}`); if (!res.ok) throw new Error('HTTP ' + res.status); return res.json()}
-        async function apiPost(action, data) {const params = new URLSearchParams({action, ...data}).toString(); const res = await fetch(API_BASE, {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: params}); if (!res.ok) throw new Error('HTTP ' + res.status); return res.json()}
-        // Handles common header variants returned by Apps Script; saleDate must still be returned by getSales.
-        function normalizeSale(s) {const pick = (...keys) => {for (const k of keys) {if (s[k] !== undefined && s[k] !== null && String(s[k]).trim() !== '') return s[k]} const wanted = keys.map(k => k.toLowerCase().replace(/[^a-z]/g, '')); for (const [k, v] of Object.entries(s)) {if (wanted.includes(k.toLowerCase().replace(/[^a-z]/g, '')) && v !== undefined && v !== null && String(v).trim() !== '') return v} return ''}; return {...s, id: pick('id', 'orderId', 'order'), time: pick('time', 'dateTime', 'timestamp'), saleDate: pick('saleDate', 'sale_date', 'sale date', 'salesDate', 'dateOfSale', 'date'), items: pick('items', 'item'), payment: pick('payment', 'paymentMethod'), total: Number(pick('total', 'amount', 'grandTotal') || 0), status: pick('status') || 'Paid'}}
-        async function loadData() {const [menuRes, salesRes, expensesRes] = await Promise.all([api('getMenu'), api('getSales'), api('getExpenses')]); menu = (menuRes.success ? menuRes.data : []).map(m => ({...m, price: Number(m.price || 0)})); sales = (salesRes.success ? salesRes.data : []).map(normalizeSale); expenses = (expensesRes.success ? expensesRes.data : []).map(e => ({...e, amount: Number(e.amount || 0)})); orderNo = sales.reduce((max, s) => Math.max(max, Number(String(s.id || '').replace('#SC-', '')) || 0), 0)}
-        function showPage(id) {document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id)); document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.page === id)); const titles = {dashboard: ['Good afternoon 👋', 'Here’s your recorded stall activity.'], sale: ['New sale', 'Build an order and record its payment.'], history: ['Sales history', 'Your transactions, all in one place.'], menu: ['Menu & prices', 'Keep your menu and prices up to date.'], expenses: ['Expenses', 'Record the money going out.'], reports: ['Reports', 'Understand sales and recorded costs.']}; document.getElementById('pageTitle').textContent = titles[id][0]; document.getElementById('pageSubtitle').textContent = titles[id][1]; if (id === 'sale') renderSaleMenu(); if (id === 'menu') renderMenu(); if (id === 'history') renderHistory(); if (id === 'expenses') renderExpenses(); updateStats(); window.scrollTo({top: 0, behavior: 'smooth'})}
+        const API_BASE = 'https://script.google.com/macros/s/AKfycbz0PWMtlAv09OxsPfCsWZRIssiretjTrAjHP4Jp5umQqAfM9T8XmUBuI_LPPauF2zoIzw/exec';
+        let db = { Menu: [], Sales: [], SaleItems: [], Ingredients: [], Recipes: [], IngredientPurchases: [], Expenses: [], Burning: [] }, cart = [], recipeDraft = [], period = 'weekend', moneyTab = 'buy';
+        const $ = id => document.getElementById(id), money = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }), key = s => String(s || '').trim().toLowerCase();
+        const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, today = () => ymd(new Date());
+        const sum = (list, f) => list.reduce((a, x) => a + Number(x[f] || 0), 0);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        function api(action, params = {}) { return new Promise((resolve, reject) => { const cb = 'scb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6); const script = document.createElement('script'); const timer = setTimeout(() => { cleanup(); reject(new Error('API timed out. Check Apps Script deployment URL and access settings.')) }, 20000); function cleanup() { clearTimeout(timer); delete window[cb]; script.remove() } window[cb] = data => { cleanup(); if (data && data.success) resolve(data); else reject(new Error(data?.error || 'Request failed')) }; const qs = new URLSearchParams({ action, callback: cb, ...params }); script.src = API_BASE + '?' + qs.toString(); script.onerror = () => { cleanup(); reject(new Error('Could not reach Apps Script.')) }; document.head.appendChild(script) }) }
+        function loadAll() { return api('getAll').then(r => { db = { ...db, ...r.data }; renderAll() }) }
+        function dateOf(x) { return String(x.saleDate || x.date || '').slice(0, 10) }
+        function inPeriod(date, mode, p) { if (!date) return false; return mode === 'year' ? date.slice(0, 4) === p.slice(0, 4) : date.slice(0, 7) === p.slice(0, 7) }
+
+        // ---------- period helpers for the dashboard ----------
+        function weekendRange() { const d = new Date(), s = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 1) % 7)), e = new Date(s.getFullYear(), s.getMonth(), s.getDate() + 1); return [ymd(s), ymd(e)] }
+        function inDash(date) { date = String(date || '').slice(0, 10); if (!date) return false; if (period === 'all') return true; if (period === 'month') return date.slice(0, 7) === today().slice(0, 7); const [a, b] = weekendRange(); return date >= a && date <= b }
+        function periodText() { if (period === 'all') return 'All recorded data'; if (period === 'month') return new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }); const [a, b] = weekendRange(), f = s => new Date(s + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); return `Sat ${f(a)} – Sun ${f(b)}` }
+        document.querySelectorAll('#periodTabs button').forEach(b => b.addEventListener('click', () => { period = b.dataset.period; document.querySelectorAll('#periodTabs button').forEach(x => x.classList.toggle('active', x === b)); renderDashboard() }));
+
+        // ---------- navigation ----------
+        const titles = { dashboard: ['Good afternoon 👋', 'Your business overview.'], sale: ['New sale', 'Build an order and record payment.'], history: ['Sales history', 'Current and imported transactions.'], menu: ['Menu & recipes', 'Add dishes and what goes into each one.'], ingredients: ['Ingredients', 'Set up ingredients and check your stock.'], money: ['Money out', 'Record ingredients bought, other expenses and wasted food.'], reports: ['Reports', 'Understand monthly and yearly performance.'] };
+        function showPage(id, tab) { document.querySelectorAll('.page').forEach(x => x.classList.toggle('active', x.id === id)); document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('active', x.dataset.page === id)); $('pageTitle').textContent = titles[id][0]; $('pageSubtitle').textContent = titles[id][1]; if (id === 'money') showMoney(tab || moneyTab); window.scrollTo({ top: 0, behavior: 'smooth' }); if (id === 'reports') renderReports() }
+        function showMoney(tab) { moneyTab = tab; document.querySelectorAll('.moneytab').forEach(x => x.classList.toggle('hidden', x.id !== 'mo-' + tab)); document.querySelectorAll('#moneyTabs button').forEach(x => x.classList.toggle('active', x.dataset.tab === tab)) }
         document.querySelectorAll('#nav button').forEach(b => b.addEventListener('click', () => showPage(b.dataset.page)));
-        document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-IN', {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'}).toUpperCase();
-        function localDateString(d = new Date()) {return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`}
-        function setDefaultSaleDate() {const el = document.getElementById('saleDate'); if (el && !el.value) el.value = localDateString()}
-        function dateKey(value) {if (!value) return ''; if (value instanceof Date && !Number.isNaN(value.getTime())) return localDateString(value); let str = String(value).trim(); if (!str) return ''; let m = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`; m = str.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/); if (m) {let a = Number(m[1]), b = Number(m[2]), y = m[3];/* Google Sheets commonly returns M/D/YYYY; treat first number as month when >12 disambiguates. */let month = a, day = b; if (a > 12) {day = a; month = b} return `${y}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`} const parsed = new Date(str); return Number.isNaN(parsed.getTime()) ? '' : localDateString(parsed)}
-        function getSaleDate(s) {return dateKey(s.saleDate) || dateKey(s.sale_date) || dateKey(s['sale date']) || dateKey(s.salesDate) || dateKey(s.dateOfSale) || dateKey(s.date)}
-        function mondayOf(dateStr) {const d = new Date(dateStr + 'T12:00:00'); const offset = (d.getDay() + 6) % 7; d.setDate(d.getDate() - offset); return localDateString(d)}
-        function plusDays(dateStr, n) {const d = new Date(dateStr + 'T12:00:00'); d.setDate(d.getDate() + n); return localDateString(d)}
-        function prettyDate(dateStr) {return new Date(dateStr + 'T12:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'})}
-        function getWeekOptions() {const starts = [...new Set(sales.map(s => getSaleDate(s)).filter(Boolean).map(mondayOf))].sort(); const current = mondayOf(localDateString()); if (!starts.includes(current)) starts.push(current); starts.sort(); return starts.map(start => ({start, end: plusDays(start, 6), label: `${prettyDate(start)} – ${prettyDate(plusDays(start, 6))}`}))}
-        function renderWeekOptions(preferred) {const sel = document.getElementById('weekSelect'); const old = preferred || sel.value; const opts = getWeekOptions(); sel.innerHTML = opts.length ? opts.slice().reverse().map(w => `<option value="${w.start}">${w.label}</option>`).join('') : '<option value="">No dated sales</option>'; const chosen = opts.find(w => w.start === old) || opts.find(w => w.start === mondayOf(localDateString())) || opts.slice().sort((a, b) => b.start.localeCompare(a.start))[0]; if (chosen) sel.value = chosen.start; renderWeekendChart()}
-        document.getElementById('weekSelect').addEventListener('change', renderWeekendChart);
-        function refreshWeekChart() {renderWeekOptions(document.getElementById('weekSelect').value)}
-        function renderWeekendChart() {const overview = document.getElementById('salesOverview'); const warning = document.getElementById('dateWarning'); if (!overview) return; const weekStart = document.getElementById('weekSelect').value; const dated = sales.map(s => ({...s, _saleDate: getSaleDate(s)})); const missing = dated.filter(s => !s._saleDate).length; warning.hidden = !missing; warning.textContent = missing ? `${missing} sale record(s) have no usable sale date in the API response. Your Google Sheet has a saleDate column, but Apps Script getSales must include that column in its returned data.` : ''; if (!weekStart) {overview.className = 'empty'; overview.textContent = 'No sale dates found. Check the saleDate field returned by Apps Script getSales.'; return } const saturday = plusDays(weekStart, 5), sunday = plusDays(weekStart, 6); const totals = {Saturday: 0, Sunday: 0}, orders = {Saturday: 0, Sunday: 0}; dated.forEach(s => {if (!s._saleDate) return; if (s._saleDate === saturday) {totals.Saturday += Number(s.total || 0); orders.Saturday++} else if (s._saleDate === sunday) {totals.Sunday += Number(s.total || 0); orders.Sunday++} }); const max = Math.max(totals.Saturday, totals.Sunday, 1); const bar = (day, value, count) => `<div class="barcol"><div class="bar-value">${money(value)}</div><div class="bar ${day === 'Saturday' ? 'saturday' : ''}" style="height:${value > 0 ? Math.max(10, value / max * 145) : 3}px" title="${day}: ${money(value)}"></div><strong>${day}</strong><small>${prettyDate(day === 'Saturday' ? saturday : sunday)}</small><small>${count} order${count === 1 ? '' : 's'}</small></div>`; overview.className = ''; overview.innerHTML = `<div class="week-label">Selected week: ${prettyDate(weekStart)} – ${prettyDate(plusDays(weekStart, 6))}</div><div class="chart-wrap">${bar('Saturday', totals.Saturday, orders.Saturday)}${bar('Sunday', totals.Sunday, orders.Sunday)}</div><div class="chart-summary"><div class="summarybox"><span>Saturday earnings</span><strong>${money(totals.Saturday)}</strong></div><div class="summarybox"><span>Sunday earnings</span><strong>${money(totals.Sunday)}</strong></div><div class="summarybox"><span>Weekend total</span><strong>${money(totals.Saturday + totals.Sunday)}</strong></div></div>`}
-        function renderSaleMenu() {document.getElementById('saleMenu').innerHTML = menu.map((p, i) => `<div class="menu-product"><span style="font-size:24px">${p.emoji || '🍽️'}</span><h3>${p.name || 'Product'}</h3><p>${p.size || 'Standard'} · ${money(p.price)}</p><button class="secondary" onclick="addCart(${i})">＋ Add item</button></div>`).join('') || '<div class="empty">No products found. Add products to the Menu sheet first.</div>'; document.getElementById('quickItems').innerHTML = menu.map((p, i) => `<div class="item"><span class="emoji">${p.emoji || '🍽️'}</span><b>${p.name || 'Product'}</b><span class="price">${p.size || 'Standard'} · ${money(p.price)}</span><button onclick="quickAdd(${i})">＋ Add</button></div>`).join('') || '<div class="empty">No products in the Menu sheet yet.</div>'}
-        function addCart(i) {if (menu[i]) cart.push({...menu[i]}); renderCart()} function quickAdd(i) {if (!menu[i]) return; cart.push({...menu[i], price: Number(menu[i].price)}); showPage('sale'); renderCart()} function removeCart(i) {cart.splice(i, 1); renderCart()} function clearCart() {cart = []; renderCart()} function renderCart() {const el = document.getElementById('cart'); el.innerHTML = cart.length ? cart.map((p, i) => `<div class="cartrow"><div>${p.emoji || '🍽️'} ${p.name}<small>${p.size || 'Standard'} · ${money(p.price)}</small></div><div style="text-align:right">${money(p.price)}<br><button onclick="removeCart(${i})">Remove</button></div></div>`).join('') : '<div class="empty">No items yet. Choose a product to begin.</div>'; document.getElementById('cartTotal').textContent = money(cart.reduce((sum, p) => sum + Number(p.price || 0), 0))}
-        async function completeSale() {if (!cart.length) {alert('Add at least one item first.'); return } const saleDate = document.getElementById('saleDate').value; if (!saleDate) {alert('Choose the date the sale happened.'); return } const total = cart.reduce((sum, p) => sum + Number(p.price || 0), 0); const sale = {id: '#SC-' + String(orderNo + 1).padStart(3, '0'), time: new Date().toLocaleString('en-IN'), saleDate, items: cart.map(x => x.name + ' (' + (x.size || 'Standard') + ')').join(', '), payment: document.getElementById('payment').value, total, status: 'Paid'}; try {const res = await apiPost('saveSale', sale); if (!res.success) {alert('Failed to save sale: ' + (res.error || '')); return } cart = []; renderCart(); await loadData(); renderSaleMenu(); renderWeekOptions(saleDate ? mondayOf(saleDate) : ''); setDefaultSaleDate(); alert('Sale saved to Google Sheets.'); showPage('history')} catch (err) {alert('Could not save sale. Check Apps Script deployment and connection.\n' + err)} }
-        function renderHistory() {const rows = [...sales].reverse(); document.getElementById('historyRows').innerHTML = rows.length ? rows.map(s => `<tr><td>${s.id || '—'}</td><td>${getSaleDate(s) || s.time || '—'}</td><td>${s.items || '—'}</td><td>${s.payment || '—'}</td><td>${money(s.total)}</td><td><span class="status">${s.status || 'Paid'}</span></td></tr>`).join('') : '<tr><td colspan="6" class="empty">No sales yet. Use New sale to add one.</td></tr>'}
-        function renderMenu() {document.getElementById('menuRows').innerHTML = menu.map((p, i) => `<tr><td>${p.emoji || '🍽️'} ${p.name || ''}</td><td>${p.size || 'Standard'}</td><td><input aria-label="Price for ${p.name}" type="number" min="0" value="${p.price}" style="width:82px;padding:7px;border:1px solid var(--line);border-radius:7px" id="price-${i}"></td><td><span class="status">Available</span></td><td><button class="secondary" onclick="savePrice(${i})">Save price</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">No menu products found.</td></tr>'}
-        async function savePrice(i) {if (!menu[i]) return; const v = Number(document.getElementById('price-' + i).value); if (!Number.isFinite(v) || v < 0) {alert('Enter a valid price.'); return } const old = menu[i].price; menu[i].price = v; try {const res = await apiPost('saveMenu', {menu: JSON.stringify(menu)}); if (!res.success) {menu[i].price = old; alert('Failed to save menu: ' + (res.error || '')); return } renderMenu(); renderSaleMenu(); alert('Price updated in Google Sheets.')} catch (err) {menu[i].price = old; alert('Could not save price. ' + err)} }
-        document.getElementById('expenseForm').addEventListener('submit', async e => {e.preventDefault(); const amount = Number(document.getElementById('expenseAmount').value); if (!Number.isFinite(amount) || amount <= 0) {alert('Enter a valid expense amount.'); return } const expense = {amount, category: document.getElementById('expenseCategory').value, note: document.getElementById('expenseNote').value.trim() || '—', time: new Date().toLocaleString('en-IN'), emoji: document.getElementById('expenseEmoji').value.trim()}; try {const res = await apiPost('saveExpense', expense); if (!res.success) {alert('Failed to save expense: ' + (res.error || 'Unknown error')); return } e.target.reset(); await loadData(); renderExpenses(); updateStats(); alert('Expense saved to Google Sheets.')} catch (err) {alert('Could not save expense. Check your connection and Apps Script deployment.\n' + err)} });
-        function renderExpenses() {const el = document.getElementById('expenseList'); document.getElementById('expenseCount').textContent = expenses.length + ' entr' + (expenses.length === 1 ? 'y' : 'ies'); el.innerHTML = expenses.length ? expenses.map(x => `<div class="cartrow"><div style="display:flex;align-items:center;gap:12px;min-width:0"><span style="font-size:26px;min-width:32px;text-align:center">${x.emoji || '🧾'}</span><div><b>${x.category || 'Other'}</b><small>${x.note || '—'} · ${x.time || '—'}</small></div></div><b>${money(x.amount)}</b></div>`).join('') : '<div class="empty">No expenses added yet.</div>'}
-        function updateStats() {const rev = sales.reduce((sum, x) => sum + Number(x.total || 0), 0), cost = expenses.reduce((sum, x) => sum + Number(x.amount || 0), 0); document.getElementById('statSales').textContent = money(rev); document.getElementById('statOrders').textContent = sales.length; document.getElementById('statExpenses').textContent = money(cost); document.getElementById('statBalance').textContent = money(rev - cost); document.getElementById('reportRevenue').textContent = money(rev); document.getElementById('reportExpenses').textContent = money(cost); document.getElementById('reportProfit').textContent = money(rev - cost); const all = [...sales].reverse(); document.getElementById('recentRows').innerHTML = all.length ? all.slice(0, 4).map(s => `<tr><td>${s.id || '—'}</td><td>${String(s.time || '—').split(',').pop()}</td><td>${s.payment || '—'}</td><td>${money(s.total)}</td><td><span class="status">${s.status || 'Paid'}</span></td></tr>`).join('') : '<tr><td colspan="5" class="empty">No sales recorded yet.</td></tr>'}
-        function exportSales() {if (!sales.length) {alert('No sales to export yet.'); return } const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"'; const csv = 'Order,Sale date,Date/time,Items,Payment,Total\n' + sales.map(s => [s.id, getSaleDate(s), s.time, s.items, s.payment, s.total].map(q).join(',')).join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = 'swasthy-crave-sales.csv'; a.click(); URL.revokeObjectURL(a.href)}
-        async function init() {setDefaultSaleDate(); try {await loadData()} catch (err) {document.getElementById('salesOverview').className = 'empty'; document.getElementById('salesOverview').textContent = 'Could not connect to Google Sheets. Check API URL/deployment and browser console.'; console.error(err)} renderSaleMenu(); renderCart(); renderMenu(); renderHistory(); renderExpenses(); renderWeekOptions(); updateStats()}
+        document.querySelectorAll('#moneyTabs button').forEach(b => b.addEventListener('click', () => showMoney(b.dataset.tab)));
+
+        function renderAll() { renderSaleMenu(); renderCart(); renderMenu(); renderIngredients(); renderPurchases(); renderWaste(); renderExpenses(); renderHistory(); renderDashboard(); renderReports() }
+
+        // ---------- sale ----------
+        function renderSaleMenu() { $('saleMenu').innerHTML = db.Menu.filter(x => x.active !== 'No').map(m => `<div class="menu-product"><div style="font-size:24px">${esc(m.emoji || '🍽️')}</div><h3>${esc(m.name)}</h3><p>${esc(m.size || 'Regular')} · ${money(m.price)}</p><button class="secondary" onclick="addCart('${esc(m.id)}')">＋ Add</button></div>`).join('') || '<div class="empty">Add dishes in Menu & recipes first.</div>' }
+        function addCart(id) { const m = db.Menu.find(x => String(x.id) === String(id)); if (!m) return; const found = cart.find(x => x.id === id); if (found) found.qty++; else cart.push({ ...m, qty: 1 }); renderCart() }
+        function renderCart() { $('cart').innerHTML = cart.length ? cart.map((x, i) => `<div class="cartrow"><div><b>${esc(x.name)} (${esc(x.size)})</b><small>${money(x.price)} each</small></div><div><button class="secondary" onclick="cart[${i}].qty=Math.max(1,cart[${i}].qty-1);renderCart()">−</button> ${x.qty} <button class="secondary" onclick="cart[${i}].qty++;renderCart()">＋</button> <button class="secondary danger" onclick="cart.splice(${i},1);renderCart()">×</button></div></div>`).join('') : '<div class="empty">No items selected.</div>'; $('cartTotal').textContent = money(cart.reduce((s, x) => s + x.qty * Number(x.price), 0)) }
+        async function completeSale() { if (!cart.length) return alert('Add a dish first'); try { const lines = cart.map(x => ({ menuId: x.id, product: x.name + ' (' + x.size + ')', qty: x.qty, unitPrice: Number(x.price) })); const r = await api('saveSale', { id: '#SC-' + Date.now(), saleDate: $('saleDate').value || today(), payment: $('payment').value, time: new Date().toISOString(), lines: JSON.stringify(lines) }); alert('Sale saved. Ingredient cost: ' + money(r.cost) + (r.costsKnown ? '' : ' (some recipes are not set up yet)')); cart = []; await loadAll(); showPage('history') } catch (e) { alert(e.message) } }
+        function renderHistory() { $('historyRows').innerHTML = [...db.Sales].reverse().map(s => `<tr><td>${esc(s.id)}</td><td>${esc(dateOf(s) || s.time || '')}</td><td>${esc(s.items)}</td><td>${esc(s.payment)}</td><td>${money(s.total)}</td><td>${s.cost === '' || s.cost === undefined ? '<span class="badge">Historic / unknown</span>' : '<span class="badge">Saved cost</span>'}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No sales recorded.</td></tr>' }
+
+        // ---------- menu & recipes ----------
+        function resetMenuForm() { $('menuForm').reset(); $('menuId').value = ''; $('dishSize').value = 'Regular'; $('dishEmoji').value = '🍲' }
+        $('menuForm').addEventListener('submit', async e => { e.preventDefault(); try { const item = { id: $('menuId').value || '', name: $('dishName').value.trim(), size: $('dishSize').value.trim() || 'Regular', price: Number($('dishPrice').value), emoji: $('dishEmoji').value || '🍽️' }; await api('saveMenu', { menu: JSON.stringify([item]) }); resetMenuForm(); await loadAll() } catch (err) { alert(err.message) } });
+        function renderMenu() { $('menuList').innerHTML = db.Menu.map(m => `<div class="cartrow"><div><b>${esc(m.emoji)} ${esc(m.name)} (${esc(m.size)})</b><small>${money(m.price)}</small></div><div><button class="secondary" onclick="editMenu('${esc(m.id)}')">Edit</button> <button class="secondary danger" onclick="removeMenu('${esc(m.id)}')">Delete</button></div></div>`).join('') || '<div class="empty">No dishes yet.</div>'; $('recipeProduct').innerHTML = db.Menu.map(m => `<option value="${esc(m.name + ' (' + m.size + ')')}">${esc(m.name + ' (' + m.size + ')')}</option>`).join(''); $('recipeIngredient').innerHTML = db.Ingredients.map(i => `<option>${esc(i.name)}</option>`).join(''); $('recipeList').innerHTML = [...new Set(db.Recipes.map(r => r.product))].map(p => `<div class="cartrow"><div><b>${esc(p)}</b><small>${db.Recipes.filter(r => r.product === p).map(r => esc(r.ingredient) + ' ' + r.qty).join(' · ')}</small></div><button class="secondary danger" onclick="deleteRecipe('${esc(p)}')">Delete recipe</button></div>`).join('') || '<div class="empty">No recipes saved.</div>' }
+        function editMenu(id) { const m = db.Menu.find(x => String(x.id) === String(id)); if (!m) return; $('menuId').value = m.id; $('dishName').value = m.name; $('dishSize').value = m.size; $('dishPrice').value = m.price; $('dishEmoji').value = m.emoji; window.scrollTo({ top: 0, behavior: 'smooth' }) }
+        async function removeMenu(id) { if (!confirm('Delete this menu item?')) return; try { await api('deleteMenu', { id }); await loadAll() } catch (e) { alert(e.message) } }
+        function addRecipeDraftRender() { $('recipeDraft').innerHTML = recipeDraft.map((x, i) => `<div class="cartrow">${esc(x.ingredient)} · ${x.qty}<button type="button" class="secondary danger" onclick="recipeDraft.splice(${i},1);addRecipeDraftRender()">Remove</button></div>`).join('') }
+        function addRecipeLine() { const ingredient = $('recipeIngredient').value, qty = Number($('recipeQty').value); if (!ingredient || qty <= 0) return alert('Choose an ingredient and enter a positive quantity'); recipeDraft.push({ ingredient, qty }); addRecipeDraftRender() }
+        $('recipeForm').addEventListener('submit', async e => { e.preventDefault(); if (!recipeDraft.length) return alert('Add ingredients to the recipe first'); try { await api('saveRecipe', { product: $('recipeProduct').value, ingredients: JSON.stringify(recipeDraft) }); recipeDraft = []; addRecipeDraftRender(); $('recipeQty').value = ''; await loadAll() } catch (err) { alert(err.message) } });
+        async function deleteRecipe(product) { if (!confirm('Delete recipe for ' + product + '?')) return; try { await api('deleteRecipe', { product }); await loadAll() } catch (e) { alert(e.message) } }
+        function recipeCostOf(product) { return db.Recipes.filter(r => key(r.product) === key(product)).reduce((s, r) => { const i = db.Ingredients.find(x => key(x.name) === key(r.ingredient)); return s + Number(r.qty || 0) * Number(i?.avgCost || 0) }, 0) }
+
+        // ---------- ingredients ----------
+        function packRate() { const s = Number($('ingredientPackSize').value), pr = Number($('ingredientPackPrice').value); if (s > 0 && pr >= 0 && $('ingredientPackPrice').value !== '') return Math.round(pr / s * 10000) / 10000; const old = db.Ingredients.find(x => String(x.id) === $('ingredientId').value); return old ? Number(old.referenceRate) || 0 : 0 }
+        function resetIngredientForm() { $('ingredientForm').reset(); $('ingredientId').value = ''; $('ingredientMin').value = 0 }
+        $('ingredientForm').addEventListener('submit', async e => { e.preventDefault(); try { await api('saveIngredient', { id: $('ingredientId').value, name: $('ingredientName').value.trim(), unit: $('ingredientUnit').value, minStock: $('ingredientMin').value, referenceRate: String(packRate()) }); resetIngredientForm(); await loadAll() } catch (err) { alert(err.message) } });
+        function lowStock() { return db.Ingredients.filter(i => Number(i.minStock) > 0 && Number(i.stock) <= Number(i.minStock)) }
+        function shoppingHTML() { const l = lowStock(); return l.length ? l.map(i => `<div class="cartrow"><div><b>${esc(i.name)}</b><small>Have ${i.stock} ${esc(i.unit)} · minimum ${i.minStock} ${esc(i.unit)}</small></div><span class="badge warn">Buy ${Math.max(0, Math.round((Number(i.minStock) - Number(i.stock)) * 100) / 100)} ${esc(i.unit)}+</span></div>`).join('') : '<div class="empty">Nothing to buy right now. Set a minimum stock on each ingredient to use this list.</div>' }
+        function renderIngredients() {
+            $('ingredientRows').innerHTML = db.Ingredients.map(i => `<tr><td>${esc(i.name)}</td><td>${i.stock} ${esc(i.unit)}</td><td>${money(i.avgCost)}</td><td>${money(i.referenceRate)}</td><td>${i.minStock}</td><td><button class="secondary" onclick="editIngredient('${esc(i.id)}')">Edit</button> <button class="secondary" onclick="fixStock('${esc(i.id)}')">Fix stock</button></td></tr>`).join('') || '<tr><td colspan="6" class="empty">Add ingredients first.</td></tr>';
+            const cur = $('purchaseIngredient').value;
+            $('purchaseIngredient').innerHTML = db.Ingredients.map(i => `<option value="${esc(i.id)}">${esc(i.name)} (${esc(i.unit)})</option>`).join('');
+            if (cur && db.Ingredients.some(i => String(i.id) === cur)) $('purchaseIngredient').value = cur;
+            $('recipeIngredient').innerHTML = db.Ingredients.map(i => `<option>${esc(i.name)}</option>`).join('');
+            $('shoppingList2').innerHTML = shoppingHTML();
+            syncPurchaseForm(false)
+        }
+        function editIngredient(id) { const i = db.Ingredients.find(x => String(x.id) === String(id)); if (!i) return; $('ingredientId').value = i.id; $('ingredientName').value = i.name; $('ingredientUnit').value = i.unit; $('ingredientMin').value = i.minStock; $('ingredientPackSize').value = ''; $('ingredientPackPrice').value = ''; window.scrollTo({ top: 0, behavior: 'smooth' }) }
+        async function fixStock(id) { const i = db.Ingredients.find(x => String(x.id) === String(id)); if (!i) return; const v = prompt(`How much ${i.name} do you actually have now (${i.unit})?\nThe app shows ${i.stock}.`, i.stock); if (v === null || v.trim() === '') return; const counted = Number(v); if (!Number.isFinite(counted) || counted < 0) return alert('Enter a number that is 0 or more'); const delta = Math.round((counted - Number(i.stock)) * 10000) / 10000; if (delta === 0) return; try { await api('adjustStock', { ingredientId: id, delta: String(delta), reason: 'Stock count', date: today() }); await loadAll() } catch (e) { alert(e.message) } }
+
+        // ---------- money out: bought ingredients ----------
+        function syncPurchaseForm(setRef) { const i = db.Ingredients.find(x => String(x.id) === $('purchaseIngredient').value); $('packLabel').textContent = 'Pack size' + (i ? ' (' + i.unit + ')' : ''); if (i && setRef) $('purchaseReference').value = i.referenceRate; purchasePreview() }
+        function purchasePreview() { const i = db.Ingredients.find(x => String(x.id) === $('purchaseIngredient').value), qty = Number($('purchasePack').value) * Number($('purchasePacks').value), total = Number($('purchaseTotal').value), el = $('purchasePreview'); if (!i || !(qty > 0) || !$('purchaseTotal').value) { el.textContent = 'Enter pack size and price to see the rate per unit.'; return } const rate = total / qty, ref = Number($('purchaseReference').value) || Number(i.referenceRate) || rate, saved = qty * (ref - rate); el.textContent = `You get ${qty} ${i.unit} for ${money(total)} → ${money(rate)} per ${i.unit}.` + (Math.abs(saved) >= 0.5 ? (saved > 0 ? ` You save ${money(saved)} compared with the normal price.` : ` This is ${money(-saved)} more than the normal price.`) : '') }
+        ['purchasePack', 'purchasePacks', 'purchaseTotal', 'purchaseReference'].forEach(id => $(id).addEventListener('input', purchasePreview));
+        $('purchaseIngredient').addEventListener('change', () => syncPurchaseForm(true));
+        $('purchaseForm').addEventListener('submit', async e => { e.preventDefault(); try { const i = db.Ingredients.find(x => String(x.id) === $('purchaseIngredient').value); if (!i) return alert('Choose an ingredient'); const qty = Number($('purchasePack').value) * Number($('purchasePacks').value), total = Number($('purchaseTotal').value); if (!(qty > 0) || !(total >= 0)) return alert('Enter a valid pack size, number of packs and price'); const actual = total / qty, ref = Number($('purchaseReference').value) || Number(i.referenceRate) || actual; await api('savePurchase', { ingredientId: i.id, date: $('purchaseDate').value, qty: String(qty), referenceRate: String(ref), actualRate: String(actual), note: $('purchaseNote').value }); $('purchaseForm').reset(); $('purchasePacks').value = 1; $('purchaseDate').value = today(); await loadAll() } catch (err) { alert(err.message) } });
+        function renderPurchases() { $('purchaseRows').innerHTML = [...db.IngredientPurchases].reverse().map(p => `<tr><td>${esc(p.date)}</td><td>${esc(p.ingredient)}</td><td>${p.qty} ${esc(p.unit)}</td><td>${money(p.referenceRate)}</td><td>${money(p.actualRate)}</td><td>${money(p.amount)}</td><td>${money(p.savings)}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">No ingredient purchases recorded.</td></tr>' }
+
+        // ---------- money out: other expense ----------
+        function resetExpenseForm() { $('expenseForm').reset(); $('expenseId').value = ''; $('expenseDate').value = today(); $('expenseSave').textContent = 'Save expense' }
+        function quickExpense(cat) { $('expenseCategory').value = cat; $('expenseAmount').focus() }
+        $('expenseForm').addEventListener('submit', async e => { e.preventDefault(); try { const id = $('expenseId').value, p = { date: $('expenseDate').value, amount: $('expenseAmount').value, category: $('expenseCategory').value, note: $('expenseNote').value }; if (id) await api('updateExpense', { id, ...p }); else await api('saveExpense', p); resetExpenseForm(); await loadAll() } catch (err) { alert(err.message) } });
+        function editExpense(id) { const x = db.Expenses.find(e => String(e.id) === String(id)); if (!x) return; const sel = $('expenseCategory'); if (![...sel.options].some(o => o.value === x.category)) sel.add(new Option(x.category, x.category)); $('expenseId').value = x.id; $('expenseDate').value = String(x.date).slice(0, 10); $('expenseAmount').value = x.amount; sel.value = x.category; $('expenseNote').value = x.note || ''; $('expenseSave').textContent = 'Update expense'; $('expenseForm').scrollIntoView({ behavior: 'smooth', block: 'center' }) }
+        async function removeExpense(id) { if (!confirm('Delete this expense?')) return; try { await api('deleteExpense', { id }); await loadAll() } catch (e) { alert(e.message) } }
+        function renderExpenses() { $('expenseRows').innerHTML = [...db.Expenses].reverse().map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.category)}</td><td>${esc(x.note)}</td><td>${money(x.amount)}</td><td class="right" style="white-space:nowrap"><button class="secondary" onclick="editExpense('${esc(x.id)}')">Edit</button> <button class="secondary danger" onclick="removeExpense('${esc(x.id)}')">Delete</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">No expenses recorded.</td></tr>'; $('expenseTotal').textContent = money(sum(db.Expenses, 'amount')); $('expenseCount').textContent = db.Expenses.length + ' records' }
+
+        // ---------- money out: wasted food ----------
+        function fillWasteAmount() { const d = $('wasteDish').value, q = Number($('wasteQty').value) || 0; $('wasteAmount').value = d ? (Math.round(recipeCostOf(d) * q * 100) / 100) : '' }
+        $('wasteDish').addEventListener('change', fillWasteAmount); $('wasteQty').addEventListener('input', fillWasteAmount);
+        $('wasteForm').addEventListener('submit', async e => { e.preventDefault(); try { await api('saveBurning', { date: $('wasteDate').value, product: $('wasteDish').value, qty: $('wasteQty').value, amount: $('wasteAmount').value, reason: $('wasteReason').value, note: $('wasteNote').value, deductStock: $('wasteDeduct').checked ? 'Yes' : 'No' }); const keep = $('wasteDish').value; $('wasteForm').reset(); $('wasteDeduct').checked = true; $('wasteDate').value = today(); $('wasteQty').value = 1; await loadAll(); $('wasteDish').value = keep; fillWasteAmount() } catch (err) { alert(err.message) } });
+        async function removeWaste(id) { if (!confirm('Delete this wasted food record? Stock is not added back.')) return; try { await api('deleteBurning', { id }); await loadAll() } catch (e) { alert(e.message) } }
+        function renderWaste() { const cur = $('wasteDish').value; $('wasteDish').innerHTML = db.Menu.filter(m => m.active !== 'No').map(m => `<option value="${esc(m.name + ' (' + m.size + ')')}">${esc(m.name + ' (' + m.size + ')')}</option>`).join(''); if (cur) $('wasteDish').value = cur; if (!$('wasteAmount').value) fillWasteAmount(); $('wasteRows').innerHTML = [...db.Burning].reverse().map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.product)}</td><td>${x.qty}</td><td>${esc(x.reason)}</td><td>${money(x.amount)}</td><td>${esc(x.note)}</td><td class="right"><button class="secondary danger" onclick="removeWaste('${esc(x.id)}')">Delete</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">No wasted food recorded.</td></tr>'; $('wasteTotal').textContent = money(sum(db.Burning, 'amount')); $('wasteCount').textContent = db.Burning.length + ' records' }
+
+        // ---------- dashboard ----------
+        function renderDashboard() {
+            const s = db.Sales.filter(x => inDash(dateOf(x))), items = db.SaleItems.filter(x => inDash(x.saleDate) && x.costKnown === 'Yes'), purchases = db.IngredientPurchases.filter(x => inDash(x.date)), waste = db.Burning.filter(x => inDash(x.date)), exp = db.Expenses.filter(x => inDash(x.date));
+            const cost = sum(items, 'recipeCost'), food = sum(items, 'revenue') - cost, wasteT = sum(waste, 'amount'), expT = sum(exp, 'amount'), spent = sum(purchases, 'amount'), fund = cost - spent;
+            $('periodLabel').textContent = periodText(); $('summarySub').textContent = periodText();
+            $('dFood').textContent = money(food); $('dFinal').textContent = money(food - wasteT - expT); $('dFund').textContent = money(fund);
+            $('dFundNote').textContent = fund >= 0 ? 'Enough set aside for restocking' : 'You spent ' + money(-fund) + ' more on stock than you used';
+            $('dRevenue').textContent = money(sum(s, 'total')); $('dOrders').textContent = s.length; $('dPurchases').textContent = money(spent); $('dWaste').textContent = money(wasteT); $('dExpenses').textContent = money(expT);
+            $('shoppingList').innerHTML = shoppingHTML();
+            $('recentRows').innerHTML = [...db.Sales].reverse().slice(0, 6).map(x => `<tr><td>${esc(x.id)}</td><td>${esc(dateOf(x))}</td><td>${esc(x.items)}</td><td>${money(x.total)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">No sales yet.</td></tr>'
+        }
+
+        // ---------- reports ----------
+        function renderReports() {
+            const mode = $('reportMode').value, p = $('reportPeriod').value || today().slice(0, 7), f = d => inPeriod(String(d || '').slice(0, 10), mode, p);
+            const sales = db.Sales.filter(x => f(dateOf(x))), saleItems = db.SaleItems.filter(x => f(x.saleDate) && x.costKnown === 'Yes'), purchases = db.IngredientPurchases.filter(x => f(x.date)), burn = db.Burning.filter(x => f(x.date)), expenses = db.Expenses.filter(x => f(x.date));
+            const cost = sum(saleItems, 'recipeCost'), recipeProfit = sum(saleItems, 'revenue') - cost, burnTotal = sum(burn, 'amount'), expenseTotal = sum(expenses, 'amount');
+            const vals = { rRevenue: sum(sales, 'total'), rRecipe: recipeProfit, rSavings: sum(purchases, 'savings'), rActual: recipeProfit - burnTotal - expenseTotal, rBurn: burnTotal, rExpenses: expenseTotal, rPurchases: sum(purchases, 'amount'), rOrders: sales.length };
+            Object.entries(vals).forEach(([id, v]) => $(id).textContent = id === 'rOrders' ? v : money(v));
+            const map = {}; saleItems.forEach(x => { const m = map[x.product] || (map[x.product] = { qty: 0, revenue: 0, cost: 0 }); m.qty += Number(x.qty || 0); m.revenue += Number(x.revenue || 0); m.cost += Number(x.recipeCost || 0) });
+            $('recipeReportRows').innerHTML = Object.entries(map).map(([name, x]) => `<tr><td>${esc(name)}</td><td>${x.qty}</td><td>${money(x.revenue)}</td><td>${money(x.cost)}</td><td>${money(x.revenue - x.cost)}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No sales with known costs in this period.</td></tr>'
+        }
+        $('reportMode').addEventListener('change', () => { $('reportPeriod').type = $('reportMode').value === 'year' ? 'number' : 'month'; $('reportPeriod').value = $('reportMode').value === 'year' ? today().slice(0, 4) : today().slice(0, 7); renderReports() }); $('reportPeriod').addEventListener('change', renderReports);
+
+        // ---------- import / export ----------
+        function exportSales() { const q = x => '"' + String(x ?? '').replace(/"/g, '""') + '"', csv = ['id,saleDate,time,items,payment,total,status', ...db.Sales.map(s => [s.id, s.saleDate, s.time, s.items, s.payment, s.total, s.status].map(q).join(','))].join('\r\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'swasthy-crave-sales.csv'; a.click(); URL.revokeObjectURL(a.href) }
+        function parseCSV(text) { const rows = []; let row = [], cell = '', quoted = false; for (let i = 0; i < text.length; i++) { const c = text[i]; if (c === '"' && quoted && text[i + 1] === '"') { cell += '"'; i++ } else if (c === '"') quoted = !quoted; else if (c === ',' && !quoted) { row.push(cell); cell = '' } else if ((c === '\n' || c === '\r') && !quoted) { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); if (row.some(x => x !== '')) rows.push(row); row = []; cell = '' } else cell += c } row.push(cell); if (row.some(x => x !== '')) rows.push(row); const heads = (rows.shift() || []).map(x => x.trim().toLowerCase()); return rows.map(r => Object.fromEntries(heads.map((h, i) => [h, r[i] || '']))) }
+        async function importSalesFile(e) { const f = e.target.files[0]; if (!f) return; try { const list = parseCSV(await f.text()); if (!list.length) throw new Error('CSV has no sales rows'); let added = 0, skipped = 0; for (let i = 0; i < list.length; i += 8) { const r = await api('importSales', { sales: JSON.stringify(list.slice(i, i + 8)) }); added += r.added; skipped += r.skipped } alert(`Import complete. Added ${added}; skipped duplicates ${skipped}.`); await loadAll() } catch (err) { alert('Import failed: ' + err.message) } e.target.value = '' }
+
+        function init() { const t = today(); $('today').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });['saleDate', 'purchaseDate', 'wasteDate', 'expenseDate'].forEach(id => $(id).value = t); $('reportPeriod').value = t.slice(0, 7); $('periodLabel').textContent = periodText(); api('health').then(r => console.info('Connected to spreadsheet', r.spreadsheetName)).catch(console.error); loadAll().catch(e => alert('Could not load Google Sheet: ' + e.message)) }
         init();
     </script>
 </body>
